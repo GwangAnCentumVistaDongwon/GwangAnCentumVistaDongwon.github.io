@@ -373,23 +373,19 @@ footer.footer.biz-footer .pharases {
   position: relative !important;
   width: 750px !important;
   max-width: 750px !important;
-  height: 1220px !important;
-  min-height: 1220px !important;
-  background: #0d1520 !important;
+  height: 1120px !important;      /* 실제 VR 콘텐츠 비율에 맞게 조절 */
+  min-height: 0 !important;
   overflow: hidden !important;
 }
 
-/* 실험용: 크로스오리진 VR 뷰어가 scale 좌표를 못 받을 수 있음 */
+.unit-stream-body .biz-sub-body .vr_frame_wrap iframe,
 .unit-stream-body .biz-sub-body .vr_frame_wrap.is-pc-scale iframe {
-  position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 1280px !important;
-  height: 960px !important;
-  max-width: none !important;
-  max-height: none !important;
-  transform: scale(0.5859375) !important; /* 750 / 1280 */
-  transform-origin: 0 0 !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  transform: none !important;
 }
 
 .unit-stream-body .biz-sub-body ul.tab li.active,
