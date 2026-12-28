@@ -1,0 +1,700 @@
+html,
+body.biz-stream-body {
+  width: 750px;
+  min-width: 750px;
+  max-width: 750px;
+  margin: 0 auto;
+  background: #ffffff;
+  overflow-x: hidden;
+  overflow-y: auto !important;
+  height: auto !important;
+}
+
+/* 헤더만 고정 + 햄버거 메뉴 글자 제거 */
+.biz-stream-body header.header.biz-fixed-header {
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 750px !important;
+  min-width: 750px !important;
+  height: 100px !important;
+  z-index: 99990 !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.biz-stream-body header.header.biz-fixed-header .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 30px;
+}
+
+.biz-stream-body header.header.biz-fixed-header .rt_box {
+  display: flex;
+  align-items: center;
+}
+
+.biz-stream-body header.header.biz-fixed-header .menu_btn {
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+  font-size: 0 !important;
+  color: transparent !important;
+  text-indent: -9999px !important;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* 사이드 메뉴 백드롭 및 레이어 보정 */
+.biz-aside-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99995;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.biz-aside-backdrop.is-open {
+  display: block;
+}
+
+.biz-stream-body aside.aside {
+  z-index: 99999 !important;
+  right: -100%;
+  transition: right 320ms ease-in-out;
+}
+
+.biz-stream-body aside.aside.open {
+  right: 0 !important;
+}
+
+.biz-stream-body aside.aside .m_close_btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+/* 고정 헤더 높이만큼 본문 시작 여백 */
+.biz-stream-main {
+  width: 750px;
+  margin: 0 auto;
+  padding-top: 100px;
+  background: #ffffff;
+}
+
+.biz-sub-block {
+  width: 750px;
+  margin: 0 auto;
+  border-bottom: 16px solid #eef2f6;
+}
+
+/* 스타일리쉬 챕터 타이틀 배너 */
+.biz-chapter-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 30px;
+  background: linear-gradient(110deg, #11243a 0%, #1d3552 62%, #7a103e 100%);
+  color: #ffffff;
+}
+
+.biz-chapter-banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #f5df9d 0%, rgba(245, 223, 157, 0.15) 100%);
+}
+
+.biz-chapter-no {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(245, 223, 157, 0.85);
+  background: rgba(17, 36, 58, 0.65);
+  color: #f5df9d;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.biz-chapter-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.biz-chapter-en {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #f5df9d;
+}
+
+.biz-chapter-ko {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+/* 서브페이지 본문: 오시는길(#biz-sec-4) 제외 이미지 꽉 채우기 */
+.biz-sub-body {
+  width: 750px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body > *,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body .row,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body .sub_wrap,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body .container,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body .sub_1,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body .sub_2,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body .sub_3,
+.biz-sub-block:not(#biz-sec-4) .biz-sub-body .sub_4 {
+  width: 750px !important;
+  max-width: 750px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  float: none !important;
+}
+
+/* 오시는길(#biz-sec-4) 약도 이미지만 축소 */
+#biz-sec-4 .biz-sub-body img,
+#biz-sec-4 .biz-sub-body .biz-map-thumb {
+  display: block;
+  width: 82% !important;
+  max-width: 615px !important;
+  height: auto !important;
+  margin: 16px auto !important;
+}
+
+/* 서브페이지 내부 잔여 푸터/면책/플로팅 버튼 숨김 */
+.biz-sub-body footer,
+.biz-sub-body .footer,
+.biz-sub-body dl.disclaimer,
+.biz-sub-body .pharases,
+.biz-sub-body .route_menu,
+.biz-sub-body .quick_menu,
+.biz-sub-body .floating_btn {
+  display: none !important;
+}
+
+/* 최하단 푸터: 기존 톤 유지 + 우측 플로팅 버튼과 겹침 방지 */
+.biz-footer {
+  position: relative;
+  width: 750px;
+  margin: 0 auto;
+  padding: 48px 30px 160px;
+  background: #11243a;
+  color: #ffffff;
+}
+
+/* 스트림 끝 이동 버튼 (← 메인으로 / 단지안내로 →) */
+.biz-stream-main .biz-end-nav {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  width: 750px !important;
+  box-sizing: border-box !important;
+  padding: 32px 28px 36px !important;
+  margin: 0 auto !important;
+  background: #f1f5f9 !important;
+}
+
+.biz-stream-main .biz-end-nav .biz-end-btn {
+  flex: 1 1 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 82px !important;
+  padding: 0 20px !important;
+  border-radius: 14px !important;
+  background: #cbd5e1 !important;
+  color: #0f172a !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+.biz-stream-main .biz-end-nav .biz-end-btn.primary {
+  background: #11243a !important;
+  color: #f5df9d !important;
+  border: 2px solid #f5df9d !important;
+}
+
+/* 표준 푸터(164512) 복원: 방문예약 회전배너는 건드리지 않음 */
+footer.footer.biz-footer {
+  position: relative !important;
+  width: 750px !important;
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  padding: 48px 32px 150px !important;
+  background: #11243a !important;
+  color: #ffffff !important;
+  overflow: visible !important;
+}
+
+footer.footer.biz-footer .row {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: stretch !important;
+  gap: 22px !important;
+  width: 100% !important;
+  float: none !important;
+}
+
+footer.footer.biz-footer .rt_area {
+  width: 100% !important;
+  float: none !important;
+  text-align: right !important;
+}
+
+footer.footer.biz-footer .rt_area img {
+  display: inline-block !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+footer.footer.biz-footer .lt_area {
+  width: 100% !important;
+  float: none !important;
+  text-align: left !important;
+}
+
+footer.footer.biz-footer .cp_info p {
+  margin: 0 0 8px !important;
+  line-height: 1.5 !important;
+}
+
+footer.footer.biz-footer .pharases {
+  display: block !important;
+  margin-top: 10px !important;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 세대안내: 타입 버튼/VR 살리고 이미지 꽉 채우기 */
+.unit-stream-body .biz-sub-body > img,
+.unit-stream-body .biz-sub-body .sub_wrap > img,
+.unit-stream-body .biz-sub-body .img_box img {
+  width: 750px !important;
+  max-width: 750px !important;
+  height: auto !important;
+}
+
+.unit-stream-body .biz-sub-body ul[class*="tab"],
+.unit-stream-body .biz-sub-body .type_tab,
+.unit-stream-body .biz-sub-body .tab_list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 16px 20px !important;
+}
+
+.unit-stream-body .biz-sub-body ul[class*="tab"] > li,
+.unit-stream-body .biz-sub-body .type_tab > *,
+.unit-stream-body .biz-sub-body .tab_list > * {
+  float: none !important;
+  width: auto !important;
+}
+
+.unit-stream-body .biz-sub-body iframe,
+.unit-stream-body .biz-sub-body [class*="vr"] iframe {
+  display: block;
+  width: 750px !important;
+  max-width: 750px !important;
+  min-height: 520px;
+  border: 0;
+}
+
+.unit-stream-body .biz-sub-body .container,
+.unit-stream-body .biz-sub-body .container .row {
+  width: 750px !important;
+  max-width: 750px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 auto !important;
+}
+
+.unit-stream-body .biz-sub-body ul.tab {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  padding: 20px 16px 28px !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+.unit-stream-body .biz-sub-body ul.tab li {
+  flex: 1 1 0 !important;
+  min-width: 110px !important;
+  height: 58px !important;
+  line-height: 58px !important;
+  text-align: center !important;
+  background: #e2e8f0 !important;
+  color: #11243a !important;
+  border-radius: 8px !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.unit-stream-body .biz-sub-body ul.tab li.active,
+.unit-stream-body .biz-sub-body ul.tab li.on {
+  background: #95694c !important;
+  color: #ffffff !important;
+}
+
+.unit-stream-body .biz-sub-body .vr_frame_wrap {
+  position: relative !important;
+  width: 750px !important;
+  max-width: 750px !important;
+  height: 1220px !important;
+  min-height: 1220px !important;
+  background: #0d1520 !important;
+  overflow: hidden !important;
+}
+
+/* 실험용: 크로스오리진 VR 뷰어가 scale 좌표를 못 받을 수 있음 */
+.unit-stream-body .biz-sub-body .vr_frame_wrap.is-pc-scale iframe {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 1280px !important;
+  height: 960px !important;
+  max-width: none !important;
+  max-height: none !important;
+  transform: scale(0.5859375) !important; /* 750 / 1280 */
+  transform-origin: 0 0 !important;
+}
+
+.unit-stream-body .biz-sub-body ul.tab li.active,
+.unit-stream-body .biz-sub-body ul.tab li.on {
+  background: #990544 !important;
+  color: #ffffff !important;
+}
+
+.sales-stream-body .biz-sub-body map {
+  display: inline;
+}
+
+.news-stream-body .biz-sub-body ul.news-zone > li {
+  width: 100% !important;
+  min-width: 0 !important;
+  float: none !important;
+  margin: 0 !important;
+  padding: 14px !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-sizing: border-box !important;
+}
+
+.news-stream-body .biz-sub-body ul.news-zone > li a {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  text-decoration: none !important;
+}
+
+.news-stream-body .biz-sub-body ul.news-zone > li img,
+.news-stream-body .biz-sub-body ul.news-zone > li .thumb img {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 196px !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center 25% !important; /* 인물/조감도 상단 포커스 보호 */
+  display: block !important;
+  margin: 0 auto 14px !important;
+}
+
+/* 페이지네이션(1 2 3 4 5)과 카드 사이 여백 확보 */
+.news-stream-body .biz-sub-body .indicator {
+  margin-top: 28px !important;
+  padding-bottom: 24px !important;
+  text-align: center !important;
+}
+
+/* 홍보영상: 16:9 비율 고정 */
+.news-stream-body .biz-sub-block .biz-sub-body .video-container {
+  position: relative !important;
+  width: 710px !important;
+  max-width: 710px !important;
+  height: 400px !important;
+  padding: 0 !important;
+  margin: 24px auto 28px !important;
+  box-sizing: border-box !important;
+  background: #000 !important;
+  overflow: hidden !important;
+}
+
+.news-stream-body .biz-sub-block .biz-sub-body .video-container iframe {
+  display: block !important;
+  width: 710px !important;
+  height: 400px !important;
+  max-width: none !important;
+  border: 0 !important;
+}
+
+/* 3. 홍보영상 좌측 상단 고착 해제 */
+.news-stream-body .biz-sub-block .biz-sub-body .video-container {
+  position: relative !important;
+  width: 710px !important;
+  max-width: 710px !important;
+  height: 400px !important;
+  margin: 24px auto 28px !important;
+  overflow: hidden !important;
+}
+
+.news-stream-body .biz-sub-block .biz-sub-body .video-container > iframe,
+.news-stream-body .biz-sub-block .biz-sub-body .video-container > video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  transform: none !important;
+  border: 0 !important;
+}
+
+/* 4. 이벤트 당첨자 1·2·3차 탭 버튼 스타일 */
+.news-stream-body .winner-round-tabs {
+  display: flex !important;
+  gap: 12px !important;
+  padding: 24px 20px 12px !important;
+}
+
+.news-stream-body .winner-round-btn {
+  flex: 1 1 0 !important;
+  height: 64px !important;
+  border: 1px solid #11243a !important;
+  border-radius: 10px !important;
+  background: #f1f5f9 !important;
+  color: #11243a !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+}
+
+.news-stream-body .winner-round-btn.is-active,
+.news-stream-body .winner-round-btn[aria-selected="true"] {
+  background: #11243a !important;
+  color: #f5df9d !important;
+}
+
+/* === news-stream: 원본(news.php.html + sub.css) 썸네일 그대로 유지 === */
+.news-stream-body .biz-sub-block .biz-sub-body ul.news-zone {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 20px 18px !important;
+  padding: 24px 20px 8px !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+.news-stream-body .biz-sub-block .biz-sub-body ul.news-zone > li {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.news-stream-body .biz-sub-block .biz-sub-body ul.news-zone > li > a,
+.news-stream-body .biz-sub-block .biz-sub-body ul.news-zone > li .inner {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  text-decoration: none !important;
+}
+
+.news-stream-body .biz-sub-block .biz-sub-body ul.news-zone .thumbnail {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: 190px !important;
+  max-height: 190px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+.news-stream-body .biz-sub-block .biz-sub-body ul.news-zone .thumbnail img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  margin: 0 !important;
+}
+
+/* 페이지네이션(1 2 3 4 5)과 카드 사이 여백 */
+.news-stream-body .biz-sub-body .indicator {
+  margin-top: 28px !important;
+  padding-bottom: 24px !important;
+  text-align: center !important;
+}
+
+/* news-stream 전용: aside 레이어·폭·스크롤 잘림 방지 */
+.news-stream-body aside.aside {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  right: -100% !important;
+  width: 750px !important;
+  max-width: 100vw !important;
+  height: 100vh !important;
+  z-index: 99999 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.news-stream-body aside.aside.open {
+  right: 0 !important;
+}
+.news-stream-body header.header.biz-fixed-header .row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 30px !important;
+  box-sizing: border-box !important;
+}
+
+/* === 모든 스트림 헤더: 스크롤(드래그) 후 아이콘으로 통일 === */
+.biz-stream-body header.header.biz-fixed-header .m_logo {
+  display: inline-block !important;
+  width: 230px !important;
+  height: 46px !important;
+  background-image: url("../img/logo_img.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: left center !important;
+  background-size: contain !important;
+  text-indent: -9999px !important;
+  overflow: hidden !important;
+}
+
+.biz-stream-body header.header.biz-fixed-header .rt_box {
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+}
+
+.biz-stream-body header.header.biz-fixed-header .m_tel {
+  display: inline-block !important;
+  width: 39px !important;
+  height: 36px !important;
+  background-image: url("../img/m/m_tel_img.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  text-indent: -9999px !important;
+  overflow: hidden !important;
+}
+
+.biz-stream-body header.header.biz-fixed-header .menu_btn {
+  display: inline-block !important;
+  width: 58px !important;
+  height: 36px !important;
+  background-image: url("../img/m/m_menu_btn.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  border: 0 !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  margin-left: 0 !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  text-indent: -9999px !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+}
+
+/* === 모든 스트림 이미지 중앙정렬 통일 === */
+.biz-stream-body .biz-sub-body {
+  text-align: center !important;
+}
+
+.biz-stream-body .biz-sub-body img {
+  display: block !important;
+  float: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* 예외 1: 뉴스/언론보도 카드 썸네일은 그리드 칸에 꽉 채우기 */
+.news-stream-body .biz-sub-body ul.news-zone .thumbnail img {
+  width: 100% !important;
+  height: 190px !important;
+  object-fit: cover !important;
+  margin: 0 !important;
+}
+
+/* 예외 2: 오시는길(#biz-sec-4) 약도는 기존 축소 비율 유지 + 중앙 */
+#biz-sec-4 .biz-sub-body img,
+#biz-sec-4 .biz-sub-body .biz-map-thumb {
+  width: 82% !important;
+  max-width: 615px !important;
+  margin: 16px auto !important;
+}
+
+/* 예외 3: VR iframe 내부 스케일 유지 */
+.unit-stream-body .biz-sub-body .vr_frame_wrap.is-pc-scale iframe {
+  margin: 0 !important;
+}
+
+
+/* === 챕터 제목 배너와 본문/이미지 사이 여백 === */
+.biz-stream-body .biz-chapter-banner {
+  margin-bottom: 24px !important;
+}
+
+/* 이벤트당첨자처럼 배너 바로 아래 탭 버튼이 있는 경우: 탭 아래만 여백 확보 */
+.news-stream-body #news-sec-2 .biz-chapter-banner {
+  margin-bottom: 0 !important;
+}
+
+.news-stream-body .winner-round-tabs {
+  margin-bottom: 20px !important;
+}
+
+/* 본문 첫 요소(이미지·박스·리스트) 상단 여백 보정 */
+.biz-stream-body .biz-sub-body > :first-child {
+  margin-top: 0 !important;
+}
+
+.news-stream-body #news-sec-2 .biz-sub-body ul.tab {
+  display: none !important;
+}
